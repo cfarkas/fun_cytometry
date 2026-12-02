@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "experiment": {
+    "title": "KG1a | vehicle and 2.5 µM teniposide",
+    "replicate_type": "biological",
+    "notes": [
+      "Experiment label: 25 November 2026. FCS acquisition date: 26 November 2026."
+    ]
+  },
+  "panel": [
+    {
+      "marker": "CD13",
+      "channel": "PE-Cy7-A",
+      "role": "marker",
+      "evidence": "Named single-stain control and recorded FCS detector."
+    },
+    {
+      "marker": "CD34",
+      "channel": "APC-Cy7-A",
+      "role": "marker",
+      "evidence": "Named single-stain control and recorded FCS detector."
+    },
+    {
+      "marker": "CD11b",
+      "channel": "FITC-A",
+      "role": "marker",
+      "evidence": "Named single-stain control and recorded FCS detector."
+    },
+    {
+      "marker": "Zombie_Aqua",
+      "channel": "Pacific Blue-A",
+      "role": "viability",
+      "evidence": "Named single-stain control and recorded FCS detector."
+    }
+  ],
+  "conditions": [
+    {
+      "code": "C",
+      "label": "DMSO",
+      "factors": {
+        "teniposide_uM": 0
+      }
+    },
+    {
+      "code": "T",
+      "label": "Teniposide 2.5 µM",
+      "factors": {
+        "teniposide_uM": 2.5
+      }
+    }
+  ],
+  "files": [
+    {
+      "file": "KG1a_2026-11-25_DMSO_bio01.fcs",
+      "sample": "C1",
+      "condition": "C",
+      "role": "sample",
+      "replicate": "1",
+      "staining": "stained",
+      "factors": {
+        "teniposide_uM": 0.0
+      },
+      "evidence": "Acquisition sample sheet, four biological replicates per condition."
+    },
+    {
+      "file": "KG1a_2026-11-25_DMSO_bio02.fcs",
+      "sample": "C2",
+      "condition": "C",
+      "role": "sample",
+      "replicate": "2",
+      "staining": "stained",
+      "factors": {
+        "teniposide_uM": 0.0
+      },
+      "evidence": "Acquisition sample sheet, four biological replicates per condition."
+    },
+    {
+      "file": "KG1a_2026-11-25_DMSO_bio03.fcs",
+      "sample": "C3",
+      "condition": "C",
+      "role": "sample",
+      "replicate": "3",
+      "staining": "stained",
+      "factors": {
+        "teniposide_uM": 0.0
+      },
+      "evidence": "Acquisition sample sheet, four biological replicates per condition."
+    },
+    {
+      "file": "KG1a_2026-11-25_DMSO_bio04.fcs",
+      "sample": "C4",
+      "condition": "C",
+      "role": "sample",
+      "replicate": "4",
+      "staining": "stained",
+      "factors": {
+        "teniposide_uM": 0.0
+      },
+      "evidence": "Acquisition sample sheet, four biological replicates per condition."
+    },
+    {
+      "file": "KG1a_2026-11-25_Teniposide_2.5uM_bio01.fcs",
+      "sample": "T1",
+      "condition": "T",
+      "role": "sample",
+      "replicate": "1",
+      "staining": "stained",
+      "factors": {
+        "teniposide_uM": 2.5
+      },
+      "evidence": "Acquisition sample sheet, four biological replicates per condition."
+    },
+    {
+      "file": "KG1a_2026-11-25_Teniposide_2.5uM_bio02.fcs",
+      "sample": "T2",
+      "condition": "T",
+      "role": "sample",
+      "replicate": "2",
+      "staining": "stained",
+      "factors": {
+        "teniposide_uM": 2.5
+      },
+      "evidence": "Acquisition sample sheet, four biological replicates per condition."
+    },
+    {
+      "file": "KG1a_2026-11-25_Teniposide_2.5uM_bio03.fcs",
+      "sample": "T3",
+      "condition": "T",
+      "role": "sample",
+      "replicate": "3",
+      "staining": "stained",
+      "factors": {
+        "teniposide_uM": 2.5
+      },
+      "evidence": "Acquisition sample sheet, four biological replicates per condition."
+    },
+    {
+      "file": "KG1a_2026-11-25_Teniposide_2.5uM_bio04.fcs",
+      "sample": "T4",
+      "condition": "T",
+      "role": "sample",
+      "replicate": "4",
+      "staining": "stained",
+      "factors": {
+        "teniposide_uM": 2.5
+      },
+      "evidence": "Acquisition sample sheet, four biological replicates per condition."
+    },
+    {
+      "file": "KG1a_2026-11-25_unstained.fcs",
+      "sample": "control_unstained",
+      "condition": null,
+      "role": "control",
+      "replicate": null,
+      "staining": "unstained",
+      "factors": {},
+      "evidence": "Acquisition control sheet: unstained"
+    },
+    {
+      "file": "KG1a_2026-11-25_single_stain_CD11b_FITC.fcs",
+      "sample": "control_CD11b",
+      "condition": null,
+      "role": "control",
+      "replicate": null,
+      "staining": "single_stain",
+      "factors": {},
+      "evidence": "Acquisition control sheet: CD11b"
+    },
+    {
+      "file": "KG1a_2026-11-25_single_stain_CD13_PE-Cy7.fcs",
+      "sample": "control_CD13",
+      "condition": null,
+      "role": "control",
+      "replicate": null,
+      "staining": "single_stain",
+      "factors": {},
+      "evidence": "Acquisition control sheet: CD13"
+    },
+    {
+      "file": "KG1a_2026-11-25_single_stain_CD34_APC-Cy7.fcs",
+      "sample": "control_CD34",
+      "condition": null,
+      "role": "control",
+      "replicate": null,
+      "staining": "single_stain",
+      "factors": {},
+      "evidence": "Acquisition control sheet: CD34"
+    },
+    {
+      "file": "KG1a_2026-11-25_single_stain_Zombie_Aqua_Pacific_Blue.fcs",
+      "sample": "control_Zombie_Aqua",
+      "condition": null,
+      "role": "control",
+      "replicate": null,
+      "staining": "single_stain",
+      "factors": {},
+      "evidence": "Acquisition control sheet: Zombie_Aqua"
+    }
+  ],
+  "control_map": {
+    "unstained": "KG1a_2026-11-25_unstained.fcs",
+    "CD11b": "KG1a_2026-11-25_single_stain_CD11b_FITC.fcs",
+    "CD13": "KG1a_2026-11-25_single_stain_CD13_PE-Cy7.fcs",
+    "CD34": "KG1a_2026-11-25_single_stain_CD34_APC-Cy7.fcs",
+    "Zombie_Aqua": "KG1a_2026-11-25_single_stain_Zombie_Aqua_Pacific_Blue.fcs"
+  },
+  "control_relationships": [],
+  "objectives": [
+    "Compare CD34 staining between vehicle and teniposide."
+  ],
+  "unresolved": [],
+  "analysis": {
+    "ready": true,
+    "mode": "experiment",
+    "condition_order": [
+      "C",
+      "T"
+    ],
+    "reason": "The sample sheet specifies independent biological replicates and shared controls."
+  }
+}

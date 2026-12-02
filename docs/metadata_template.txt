@@ -1,0 +1,15 @@
+Describe this experiment in ordinary language; headings and a fixed vocabulary are optional.
+
+Experiment, cell model, acquisition date and instrument:
+Marker names and exact fluorescence channels (with mapping evidence):
+Conditions, doses, units, exposure times and treatment sequence:
+Which filename corresponds to each condition:
+Which files are antibody-negative, unstained, reporter controls or single-stain controls:
+Control matching by genotype, treatment, acquisition and instrument settings:
+Biological or technical replicate identities, pairing and acquisition batches:
+Requested comparisons and whether the experiment is descriptive or replicated:
+Known filename errors and explicit corrections:
+Known fluorescence background, missing controls and unresolved information:
+
+Leave unknown fields explicitly unknown. Do not invent missing files or replication.
+A reporter-positive no-antibody tube is not automatically a negative reporter control.

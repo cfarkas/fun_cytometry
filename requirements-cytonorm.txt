@@ -1,0 +1,2 @@
+# Optional dependency for --batch-normalization cytonorm. Install in an isolated environment.
+cytonormpy==1.0.2

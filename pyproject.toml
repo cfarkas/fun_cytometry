@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fun-cytometry"
+version = "6.6.0"
+description = "Flow cytometry analysis from FCS files, matched controls and replicate annotations"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "fcsparser==0.2.8",
+    "six>=1.16,<2",
+    "numpy>=1.24,<2",
+    "pandas>=2,<3",
+    "scipy>=1.11,<2",
+    "matplotlib>=3.8,<4",
+    "scikit-learn>=1.5,<2",
+    "Pillow>=10",
+]
+
+[project.scripts]
+fun-cytometry = "fun_cytometry.cli:main"
+
+[project.urls]
+Repository = "https://github.com/cfarkas/fun_cytometry"
+Documentation = "https://github.com/cfarkas/fun_cytometry#readme"
+
+[tool.setuptools]
+packages = ["fun_cytometry"]
+py-modules = ["cytometry"]
+
+[tool.setuptools.package-data]
+fun_cytometry = ["demo_data/*.fcs", "demo_data/*.json", "demo_data/*.csv"]
