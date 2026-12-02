@@ -7861,11 +7861,40 @@ def run_analysis(args):
         save_table(pd.DataFrame(writer.pairwise_rows,columns=list(dict.fromkeys(['figure','endpoint','family','group_A','group_B','status','p_value','p_adjusted_bh','displayed_basis','displayed_value','displayed_text',*[k for r in writer.pairwise_rows for k in r]]))),output/'tables/figure_pairwise_statistics.csv')
         save_table(pd.DataFrame({'figure':writer.files,'png':['plots/'+n+'.png' for n in writer.files],'pdf':['plots/'+n+'.pdf' for n in writer.files],'csv':['plots/'+n+'.csv' for n in writer.files],'legend':['legends/'+n+'.txt' for n in writer.files]}),output/'tables'/'figure_manifest.csv')
         from html import escape
-        html='<!doctype html><html lang="en"><meta charset="utf-8"><title>'+escape(cfg['title'])+'</title><style>body{font:16px system-ui;max-width:1400px;margin:30px auto;padding:0 20px}img{max-width:100%;height:auto}section{margin:30px 0}</style><h1>'+escape(cfg['title'])+'</h1><p><a href="cytometry_report.pdf">All figures (PDF)</a> · <a href="tables/marker_statistics.csv">Quantification CSV</a> · <a href="methods.txt">Methods TXT</a> · <a href="analysis_notes.txt">Run notes TXT</a> · <a href="notes.txt">Figure selection and interpretation</a> · <a href="main_shifts.txt">Main signal and population shifts</a></p>'
-        html+='<h2>Conditions</h2><ul>'+''.join('<li><b>'+escape(display_group(g,cfg))+'</b> ['+escape(g)+']: '+escape(cfg['groups'][g])+'</li>' for g in cfg['group_order'])+'</ul><p><a href="tables/population_definitions.csv">Population phenotype definitions</a> · <a href="population_identity.txt">Population identity and merged components</a> · <a href="compensation/method_benchmark.txt">Compensation method review</a> · <a href="additivity_assessment.txt">Additivity assessment</a> · <a href="synergy_assessment.txt">Combination interactions</a></p>'
-        if (output/'outlier_review.txt').exists():html+='<p><a href="outlier_review.txt">Biological-replicate outlier review</a> · <a href="tables/outlier_sensitivity_summary.csv">Leave-one-out sensitivity</a> · <a href="tables/sample_outlier_summary.csv">Sample review flags</a></p>'
-        if (output/'significant/compensation.pdf').exists():html+='<p><a href="significant/compensation/index.html">Compensation control QC (not a biological significance result)</a></p>'
-        if (output/'significant/figure_manifest.csv').exists():html+='<p><a href="significant/index.html">View significant results</a> · <a href="significant/figure_manifest.csv">Significant paper figure index</a> · <a href="significant/figure_legends.txt">Figure legends</a></p>'
+        def report_links(items):
+            links = [f'<a href="{escape(path)}">{escape(label)}</a>'
+                     for path, label in items if (output / path).is_file()]
+            return '<p>' + ' · '.join(links) + '</p>' if links else ''
+
+        title = escape(cfg['title'])
+        html = ('<!doctype html><html lang="en"><meta charset="utf-8"><title>' + title +
+                '</title><style>body{font:16px system-ui;max-width:1400px;margin:30px auto;padding:0 20px}'
+                'img{max-width:100%;height:auto}section{margin:30px 0}</style><h1>' + title + '</h1>')
+        html += report_links([
+            ('cytometry_report.pdf', 'All figures (PDF)'), ('tables/marker_statistics.csv', 'Quantification CSV'),
+            ('methods.txt', 'Methods TXT'), ('analysis_notes.txt', 'Run notes TXT'),
+            ('notes.txt', 'Figure selection and interpretation'), ('main_shifts.txt', 'Main signal and population shifts'),
+        ])
+        html += '<h2>Conditions</h2><ul>' + ''.join(
+            '<li><b>' + escape(display_group(g, cfg)) + '</b> [' + escape(g) + ']: ' +
+            escape(cfg['groups'][g]) + '</li>' for g in cfg['group_order']) + '</ul>'
+        html += report_links([
+            ('tables/population_definitions.csv', 'Population phenotype definitions'),
+            ('population_identity.txt', 'Population identity and merged components'),
+            ('compensation/method_benchmark.txt', 'Compensation method review'),
+            ('additivity_assessment.txt', 'Additivity assessment'), ('synergy_assessment.txt', 'Combination interactions'),
+        ])
+        html += report_links([
+            ('outlier_review.txt', 'Biological-replicate outlier review'),
+            ('tables/outlier_sensitivity_summary.csv', 'Outlier sensitivity'),
+            ('tables/sample_outlier_summary.csv', 'Sample review flags'),
+        ])
+        html += report_links([('significant/compensation/index.html', 'Compensation control QC')])
+        html += report_links([
+            ('significant/index.html', 'View significant results'),
+            ('significant/figure_manifest.csv', 'Significant figure index'),
+            ('significant/figure_legends.txt', 'Figure legends'),
+        ])
         html+=''.join('<section><a href="plots/'+n+'.pdf">'+escape(n)+'</a> · <a href="plots/'+n+'.csv">Values and statistics CSV</a> · <a href="legends/'+n+'.txt">Figure legend</a>'+(' · <a href="plots/'+n+'/index.html">Individual panels (PDF/PNG)</a>' if cfg['plot'].get('export_subpanels') else '')+'<br><img loading="lazy" src="plots/'+n+'.png"></section>' for n in writer.files)
         (output/'index.html').write_text(html+'</html>')
     (output/'run_status.txt').write_text(f'COMPLETE\nVersion: {VERSION}\nSamples: {len(samples)}\nUTC: {datetime.now(timezone.utc).isoformat()}\n')

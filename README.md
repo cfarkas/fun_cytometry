@@ -75,3 +75,7 @@ cd fun_cytometry
 python -m pip install .
 python -m unittest discover -s tests
 ```
+
+## License
+
+The [MIT License](LICENSE) applies to the software code. The experimental FCS files in [the example dataset](fun_cytometry/demo_data/) are excluded from the software license.

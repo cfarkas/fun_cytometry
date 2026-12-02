@@ -23,3 +23,5 @@ fun-cytometry run fun-cytometry-demo/input -o fun-cytometry-demo/results \
 ```
 
 The default report contains eight measured samples and six marker-pair quadrant figures. For a numerical check, find sample C1 and marker CD34 in `tables/marker_statistics.csv`. It has 27,449 gated singlets, of which 26,905 are CD34-positive (98.0181%). This summarizes the positivity gate. The proportion of CD34-high cells requires a separate intensity gate.
+
+The MIT software license excludes the experimental FCS data.

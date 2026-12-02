@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "fun-cytometry"
 version = "6.6.0"
 description = "Flow cytometry analysis from FCS files, matched controls and replicate annotations"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10,<3.13"
 dependencies = [
     "fcsparser==0.2.8",
@@ -31,4 +33,4 @@ packages = ["fun_cytometry"]
 py-modules = ["cytometry"]
 
 [tool.setuptools.package-data]
-fun_cytometry = ["demo_data/*.fcs", "demo_data/*.json", "demo_data/*.csv"]
+fun_cytometry = ["demo_data/*.fcs", "demo_data/*.json", "demo_data/*.csv", "demo_data/README.md"]

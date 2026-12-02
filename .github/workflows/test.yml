@@ -25,4 +25,4 @@ jobs:
           cd "$RUNNER_TEMP"
           fun-cytometry demo
           test -s fun-cytometry-demo/results/cytometry_report.pdf
-          test -s fun-cytometry-demo/results/index.html
+          python "$GITHUB_WORKSPACE/tests/check_report_links.py" fun-cytometry-demo/results
