@@ -41,10 +41,12 @@ def render():
         default = "—" if value is None or value == argparse.SUPPRESS else literal(value)
         flags = ", ".join(literal(k) for k in action.option_strings)
         details = parser._get_formatter()._expand_help(action).replace("|", "\\|").replace("<", "&lt;")
+        if details and details[-1] not in ".!?":
+            details += "."
         if action.choices:
-            details += " Choices: " + ", ".join(literal(c) for c in action.choices) + "."
-        if isinstance(action, argparse._AppendAction):
-            details += " Repeatable."
+            details += " Accepts " + ", ".join(literal(c) for c in action.choices) + "."
+        if isinstance(action, argparse._AppendAction) and "repeat" not in details.lower():
+            details += " May be repeated."
         items.setdefault(section(name), []).append((name, f"| {flags} | {default} | {details} |"))
     lines = ["# Complete command-line reference", "",
              "The short interface provides `demo [DIRECTORY] [--no-plots]`, `inspect DIRECTORY [-o OUTPUT]`, "
