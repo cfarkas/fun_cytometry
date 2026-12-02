@@ -4,6 +4,12 @@
 
 Analyze a flow cytometry experiment from its FCS files, staining controls and sample assignments. The report includes gated cell counts, marker-positive fractions, median fluorescence intensity (MFI), two-marker quadrant plots and replicate-level comparisons. Each figure has an accompanying table of plotted values.
 
+## A CD34 response to teniposide
+
+In the KG1a concentration series, CD34-high cells accounted for **31.85%** of gated singlets with vehicle, **61.95%** with 1.75 µM teniposide and **51.49%** with 2.5 µM. The flow-density plots retain all four biological replicates per condition and use the same CD34 gates throughout. The higher dose produced no further increase. [Full-resolution figure](docs/assets/kg1a-cd34-high.pdf) · [Per-replicate percentages](docs/assets/kg1a-cd34-high.csv)
+
+![KG1a CD34 versus forward scatter at vehicle, 1.75 and 2.5 µM teniposide, with more CD34-high cells at both doses](docs/assets/kg1a-cd34-high.png)
+
 ## Run the example
 
 Use Python 3.10–3.12. Install the package from GitHub and run the included acquisition.
@@ -15,9 +21,8 @@ fun-cytometry demo
 
 Open **`fun-cytometry-demo/results/index.html`** in a browser or **`fun-cytometry-demo/results/cytometry_report.pdf`** in a PDF reader. The command prints the report location. It copies the FCS files into your working directory and runs locally. To calculate the tables alone, use `fun-cytometry demo --no-plots`. To choose a working directory, use `fun-cytometry demo my-example`.
 
-The example is a KG1a cell-line experiment with four biological replicates each of vehicle and 2.5 µM teniposide, an unstained control and four single-stain controls. The 13 FCS files contain 295,771 acquired events. The panel comprises CD13, CD34, CD11b and Zombie Aqua. [Example data, panel and processing settings](docs/example.md) · [FCS files and manifest](fun_cytometry/demo_data/)
+The bundled two-group example is a separate KG1a cell-line experiment with four biological replicates each of vehicle and 2.5 µM teniposide, an unstained control and four single-stain controls. The 13 FCS files contain 295,771 acquired events. The panel comprises CD13, CD34, CD11b and Zombie Aqua. [Example data, panel and processing settings](docs/example.md) · [FCS files and manifest](fun_cytometry/demo_data/)
 
-![CD13 and CD34 quadrant gates in vehicle- and teniposide-treated KG1a cells, from the example report](docs/assets/kg1a-cd13-cd34.png)
 
 ## Analyze your own experiment
 
